@@ -90,7 +90,7 @@ export function typographyStyles({ theme }: PluginAPI) {
         },
         li: {
           fontFamily:
-            'source-serif-pro, Georgia, Cambria, "Times New Roman", Times, serif',
+            '"Source Serif Pro", source-serif-pro, Georgia, Cambria, "Times New Roman", Times, serif',
           fontSize: theme("fontSize.xl")[0],
           fontWeight: "var(--tw-prose-p-font-weight)",
           lineHeight: theme("lineHeight.8"),
@@ -103,7 +103,7 @@ export function typographyStyles({ theme }: PluginAPI) {
         /* Base */
         p: {
           fontFamily:
-            'source-serif-pro, Georgia, Cambria, "Times New Roman", Times, serif',
+            '"Source Serif Pro", source-serif-pro, Georgia, Cambria, "Times New Roman", Times, serif',
           fontSize: theme("fontSize.xl")[0],
           fontWeight: "var(--tw-prose-p-font-weight)",
           lineHeight: theme("lineHeight.8"),

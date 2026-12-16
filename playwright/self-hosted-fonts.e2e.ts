@@ -46,3 +46,25 @@ test("given: a visitor, should: self-host Inter without requesting Google Fonts"
   );
   expect(loadedFamilies).toContain("Inter Variable");
 });
+
+test("given: a visitor reading a blog post, should: load fonts and KaTeX styles without Adobe Fonts or jsDelivr", async ({
+  page,
+}) => {
+  const externalAssetRequests: string[] = [];
+
+  page.on("request", (request) => {
+    const { hostname } = new URL(request.url());
+    if (hostname.endsWith("typekit.net") || hostname === "cdn.jsdelivr.net") {
+      externalAssetRequests.push(request.url());
+    }
+  });
+
+  await page.goto("/blog/what-is-memoization-in-javascript-typescript");
+  await page.evaluate(() => document.fonts.ready);
+
+  const externalLinks = await page
+    .locator('link[href*="typekit.net"], link[href*="cdn.jsdelivr.net"]')
+    .count();
+  expect(externalLinks).toBe(0);
+  expect(externalAssetRequests).toEqual([]);
+});

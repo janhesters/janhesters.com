@@ -2,6 +2,15 @@ import "./app.css";
 
 import "@fontsource-variable/inter/standard.css";
 import "@fontsource-variable/inter/standard-italic.css";
+import "@fontsource/source-serif-pro/300.css";
+import "@fontsource/source-serif-pro/300-italic.css";
+import "@fontsource/source-serif-pro/400.css";
+import "@fontsource/source-serif-pro/400-italic.css";
+import "@fontsource/source-serif-pro/600.css";
+import "@fontsource/source-serif-pro/600-italic.css";
+import "@fontsource/source-serif-pro/700.css";
+import "@fontsource/source-serif-pro/700-italic.css";
+import "katex/dist/katex.min.css";
 import { Menu, MoveLeft } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import {
@@ -31,12 +40,7 @@ import { useColorScheme } from "./features/color-scheme/use-color-scheme";
 import { getSocialsMeta } from "./lib/misc";
 import { cn } from "./lib/utils";
 
-export const links: Route.LinksFunction = () => [
-  {
-    href: "https://use.typekit.net/cyo5jva.css",
-    rel: "stylesheet",
-  },
-];
+export const links: Route.LinksFunction = () => [];
 
 export const meta: Route.MetaFunction = () => [
   ...getSocialsMeta({
@@ -101,12 +105,6 @@ export function Layout({ children }: { children: ReactNode }) {
         <Meta />
         <link href={url.href} rel="canonical" />
         <link href={url.href} hrefLang="en" rel="alternate" />
-        <link
-          crossOrigin="anonymous"
-          href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
-          integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+"
-          rel="stylesheet"
-        />
         <Links />
       </head>
 
