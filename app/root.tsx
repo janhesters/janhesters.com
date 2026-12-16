@@ -1,5 +1,7 @@
 import "./app.css";
 
+import "@fontsource-variable/inter/standard.css";
+import "@fontsource-variable/inter/standard-italic.css";
 import { Menu, MoveLeft } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import {
@@ -30,16 +32,6 @@ import { getSocialsMeta } from "./lib/misc";
 import { cn } from "./lib/utils";
 
 export const links: Route.LinksFunction = () => [
-  { href: "https://fonts.googleapis.com", rel: "preconnect" },
-  {
-    crossOrigin: "anonymous",
-    href: "https://fonts.gstatic.com",
-    rel: "preconnect",
-  },
-  {
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
-    rel: "stylesheet",
-  },
   {
     href: "https://use.typekit.net/cyo5jva.css",
     rel: "stylesheet",
