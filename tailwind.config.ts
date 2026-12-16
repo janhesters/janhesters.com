@@ -65,6 +65,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
+          "Inter Variable",
           "Inter",
           "ui-sans-serif",
           "system-ui",
